@@ -1,0 +1,24 @@
+Enable native MIDI backend on Solaris.
+
+Adds a *-*-solaris* case to the configure.ac native-MIDI host switch so
+use_music_midi_native=yes is set on Solaris. SDL_mixer's existing
+SOURCES glob (src/codecs/native_midi/*.c) then picks up our
+native_midi_solaris.c, which is copied into the source tree by
+packages/sdl2-mixer/build.sh before configure runs.
+
+No extra link libraries needed — the backend opens /dev/midi0 directly
+via write(2); the sparc-midi package provides the kernel driver and
+device node, not a userspace library we have to link against.
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -523,6 +523,9 @@
+                 CMAKE_LIBS="$CMAKE_LIBS;midi"
+                 PC_LIBS="$PC_LIBS -lmidi"
+                 ;;
++            *-*-solaris*)
++                use_music_midi_native=yes
++                ;;
+         esac
+         if test x$use_music_midi_native = xyes; then
+             EXTRA_CFLAGS="$EXTRA_CFLAGS -DMUSIC_MID_NATIVE -I\$(srcdir)/src/codecs/native_midi"

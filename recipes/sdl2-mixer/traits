@@ -1,0 +1,14 @@
+# Package traits — SDL2_mixer
+# SDL2 audio mixer library; sample mixing and MOD/MIDI playback.
+# Audio mixing loops are hot but not VIS-acceleratable.
+workload_profileable=yes
+loop_heavy=yes
+threads_self_managed=no
+alias_clean=yes
+alignment_clean=yes
+strict_fp=no
+mp_candidate=no
+large_locality_sensitive=no
+vis_beneficial=no
+hot_paths=yes
+expected_outputs=headers,library
